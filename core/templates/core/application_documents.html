@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Documents</title>
+    <link rel="stylesheet" href="{% static 'core/css/application_documents.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Uploaded Documents</h1>
+                <p>View and manage your application documents</p>
+            </div>
+            <a href="{% url 'my_applications' %}" class="btn-back">Back to My Applications</a>
+        </div>
+
+        <div class="application-info">
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Scholarship</span>
+                    <span class="info-value">{{ application.scholarship.title }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Application Status</span>
+                    <span class="status-badge status-{% if application.status == 'Pending' %}pending{% elif application.status == 'Approved' %}approved{% elif application.status == 'Rejected' %}rejected{% elif application.status == 'Claimed' %}claimed{% endif %}">
+                        {{ application.status }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="documents-section">
+            <h2 class="section-title">Submitted Documents</h2>
+
+            {% if documents %}
+                <div class="documents-list">
+                    {% for document in documents %}
+                        <div class="document-item">
+                            <div class="document-info">
+                                <span class="document-requirement">{{ document.requirement.name }}</span>
+                                <span class="document-uploaded">Uploaded on {{ document.uploaded_at|date:"M d, Y" }}</span>
+                            </div>
+                            <div class="document-action">
+                                <a href="{{ document.file.url }}" target="_blank" class="btn-open">Open File</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>No documents uploaded yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

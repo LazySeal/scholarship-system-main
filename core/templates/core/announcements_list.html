@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - CvSU Scholarship Portal</title>
+    <link rel="stylesheet" href="{% static 'core/css/admin_announcements.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>CvSU Scholarship Portal</h2>
+            </div>
+            <div class="navbar-menu">
+                <span class="welcome-text">Welcome, <strong>{{ request.user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Main Menu</h3>
+                <ul class="menu-list">
+                    <li><a href="{% url 'scholarship_list' %}">Available Scholarships</a></li>
+                    <li><a href="{% url 'announcements_list' %}" class="active">Announcements</a></li>
+                </ul>
+            </div>
+
+            {% if request.user.is_staff %}
+                <div class="sidebar-section">
+                    <h3>Admin Panel</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'admin_applications' %}">Review Applications</a></li>
+                        <li><a href="{% url 'reports_dashboard' %}">Reports Dashboard</a></li>
+                        <li><a href="{% url 'admin_messages' %}">Review Messages</a></li>
+                        <li><a href="{% url 'admin_announcements' %}">Manage Announcements</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="sidebar-section">
+                    <h3>My Activities</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'my_applications' %}">My Applications</a></li>
+                        <li><a href="{% url 'my_notifications' %}">My Notifications</a></li>
+                        <li><a href="{% url 'my_messages' %}">My Inquiries</a></li>
+                        <li><a href="{% url 'recommended_scholarships' %}">Recommended Scholarship</a></li>
+                    </ul>
+                </div>
+            {% endif %}
+        </aside>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Announcements</h1>
+                <p class="header-subtitle">View latest updates and news</p>
+            </div>
+
+            {% if messages %}
+                <div class="alerts-container">
+                    {% for message in messages %}
+                        <div class="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="actions-section">
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+
+            {% if announcements %}
+                <div class="announcements-list">
+                    {% for announcement in announcements %}
+                        <div class="announcement-card">
+                            <h2 class="announcement-title">{{ announcement.title }}</h2>
+                            <p class="announcement-date">{{ announcement.created_at|date:"M d, Y" }}</p>
+                            <p class="announcement-body">{{ announcement.body }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p style="font-size: 16px; font-weight: 600;">No announcements available</p>
+                    <p>Check back later for updates</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

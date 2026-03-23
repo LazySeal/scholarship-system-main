@@ -1,0 +1,530 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Documents - CvSU Scholarship Portal</title>
+    <link rel="stylesheet" href="{% static 'core/css/admin_announcements.css' %}">
+    <style>
+        .info-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #dcfce7;
+            color: #166534;
+            width: fit-content;
+        }
+
+        .upload-section {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .upload-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .requirements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .requirement-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .requirement-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #1b5e20;
+            color: white;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 1.5rem;
+            background: white;
+            border: 2px dashed #1b5e20;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1b5e20;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .file-input-label:hover {
+            background: #f0f7f0;
+            border-color: #145a1a;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: #dcfce7;
+            border-radius: 6px;
+            color: #166534;
+            font-size: 13px;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .submit-btn {
+            padding: 0.75rem 2rem;
+            background: #1b5e20;
+            color: white;
+            border: 1px solid #1b5e20;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #145a1a;
+            border-color: #145a1a;
+        }
+
+        .history-section {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .history-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .history-item.uploaded {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .history-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.3rem;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .history-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 13px;
+            font-weight: 600;
+            color: #166534;
+        }
+
+        .status-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: #22c55e;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+
+        .no-history {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .no-requirements {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .print-btn {
+            padding: 0.6rem 1.2rem;
+            background: white;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .print-btn:hover {
+            border-color: #999;
+            background: #f5f5f5;
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-message p {
+            margin: 0;
+            color: #166534;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .upload-section,
+            .history-section,
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>CvSU Scholarship Portal</h2>
+            </div>
+            <div class="navbar-menu">
+                <span class="welcome-text">Welcome, <strong>{{ request.user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Main Menu</h3>
+                <ul class="menu-list">
+                    <li><a href="{% url 'scholarship_list' %}">View Scholarships</a></li>
+                    <li><a href="{% url 'announcements_list' %}">Announcements</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>My Activities</h3>
+                <ul class="menu-list">
+                    <li><a href="{% url 'my_applications' %}">My Applications</a></li>
+                    <li><a href="{% url 'my_notifications' %}">My Notifications</a></li>
+                    <li><a href="{% url 'my_messages' %}">My Inquiries</a></li>
+                    <li><a href="{% url 'recommended_scholarships' %}">Recommended Scholarships</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Upload Documents</h1>
+                <p class="header-subtitle">Submit your required documents for this scholarship application</p>
+            </div>
+
+            {% if messages %}
+                <div class="success-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="actions-section">
+                <a href="{% url 'my_applications' %}" class="btn btn-secondary">Back to Applications</a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Scholarship</span>
+                        <span class="info-value">{{ application.scholarship.title }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Application Status</span>
+                        <span class="status-badge">{{ application.status|title }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {% if requirements %}
+                <div class="upload-section">
+                    <h2>Upload Required Documents</h2>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="requirements-list">
+                            {% for requirement in requirements %}
+                                <div class="requirement-item">
+                                    <div class="requirement-name">
+                                        <span class="requirement-number">{{ forloop.counter }}</span>
+                                        {{ requirement.name }}
+                                    </div>
+                                    <div class="file-input-wrapper">
+                                        <input 
+                                            type="file" 
+                                            id="file-{{ requirement.id }}"
+                                            name="requirement_{{ requirement.id }}"
+                                        >
+                                        <label for="file-{{ requirement.id }}" class="file-input-label">
+                                            📁 Click to upload or drag and drop
+                                        </label>
+                                        <div class="file-name" id="filename-{{ requirement.id }}"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">Save Documents</button>
+                        </div>
+                    </form>
+                </div>
+            {% else %}
+                <div class="upload-section">
+                    <div class="no-requirements">
+                        <p>No requirements found for this scholarship.</p>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="history-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb;">
+                    <h2 style="margin: 0;">Upload History</h2>
+                    <button onclick="window.print()" class="print-btn">Print History</button>
+                </div>
+                
+                {% if application.uploaded_documents.all %}
+                    <div class="history-list">
+                        {% for document in application.uploaded_documents.all %}
+                            <div class="history-item uploaded">
+                                <div>
+                                    <div class="history-name">{{ document.requirement.name }}</div>
+                                    <div class="history-date">
+                                        Uploaded on {{ document.uploaded_at|date:"M d, Y \a\t g:i A" }}
+                                    </div>
+                                </div>
+                                <div class="history-status">
+                                    <span class="status-icon">✓</span>
+                                    <span>Uploaded</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="no-history">
+                        No documents uploaded yet. Upload your first document above!
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const fileNameDiv = document.getElementById('filename-' + this.id.split('-')[1]);
+                if (this.files.length > 0) {
+                    fileNameDiv.textContent = '✓ ' + this.files[0].name;
+                } else {
+                    fileNameDiv.textContent = '';
+                }
+            });
+        });
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('uploaded') === 'true') {
+            setTimeout(() => {
+                const historySection = document.querySelector('.history-section');
+                if (historySection) {
+                    historySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    const popup = document.createElement('div');
+                    popup.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 12px;
+                        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+                        z-index: 1000;
+                        text-align: center;
+                        max-width: 400px;
+                        animation: slideIn 0.3s ease-out;
+                    `;
+                    
+                    popup.innerHTML = `
+                        <div style="margin-bottom: 1rem;">
+                            <div style="width: 60px; height: 60px; background: #22c55e; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+                                <span style="color: white; font-size: 32px; font-weight: 600;">✓</span>
+                            </div>
+                        </div>
+                        <h2 style="margin: 0 0 0.5rem 0; font-size: 20px; font-weight: 500; color: #1a1a1a;">Documents uploaded successfully!</h2>
+                        <p style="margin: 0 0 1.5rem 0; color: #666; font-size: 14px;">Your files have been saved. Check your upload history below.</p>
+                        <button onclick="this.parentElement.style.display='none'" style="padding: 0.75rem 2rem; background: #1b5e20; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">Close</button>
+                    `;
+                    
+                    document.body.appendChild(popup);
+                    
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes slideIn {
+                            from {
+                                opacity: 0;
+                                transform: translate(-50%, -60%);
+                            }
+                            to {
+                                opacity: 1;
+                                transform: translate(-50%, -50%);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>

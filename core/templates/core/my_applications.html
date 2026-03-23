@@ -1,0 +1,363 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - CvSU Scholarship Portal</title>
+    <link rel="stylesheet" href="{% static 'core/css/admin_announcements.css' %}">
+    <style>
+        .applications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .application-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .application-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1b5e20;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .card-title-section p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .badge-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-claimed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .card-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-fill {
+            height: 8px;
+            border-radius: 4px;
+            flex: 1;
+            background: #e5e7eb;
+        }
+
+        .progress-fill.success {
+            background: #22c55e;
+        }
+
+        .progress-fill.warning {
+            background: #eab308;
+        }
+
+        .progress-text {
+            color: #1a1a1a;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-left: 4px solid #d29200;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-warning strong {
+            color: #d29200;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .alert-warning ul {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: #1a1a1a;
+            font-size: 13px;
+        }
+
+        .alert-warning li {
+            margin-bottom: 0.3rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-action {
+            padding: 0.6rem 1.2rem;
+            background: #1b5e20;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #1b5e20;
+            display: inline-block;
+        }
+
+        .btn-action:hover {
+            background: #145a1a;
+            border-color: #145a1a;
+        }
+
+        .btn-action-secondary {
+            background: white;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+        }
+
+        .btn-action-secondary:hover {
+            background: #f5f5f5;
+            border-color: #999;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .empty-state p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .card-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .application-card {
+                padding: 1.5rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+
+            .btn-action {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>CvSU Scholarship Portal</h2>
+            </div>
+            <div class="navbar-menu">
+                <span class="welcome-text">Welcome, <strong>{{ request.user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Main Menu</h3>
+                <ul class="menu-list">
+                    <li><a href="{% url 'scholarship_list' %}">View Scholarships</a></li>
+                    <li><a href="{% url 'announcements_list' %}">Announcements</a></li>
+                </ul>
+            </div>
+
+            {% if request.user.is_staff %}
+                <div class="sidebar-section admin-section">
+                    <h3>Admin Panel</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'admin_applications' %}">Review Applications</a></li>
+                        <li><a href="{% url 'reports_dashboard' %}">Reports Dashboard</a></li>
+                        <li><a href="{% url 'admin_messages' %}">Review Messages</a></li>
+                        <li><a href="{% url 'admin_announcements' %}">Manage Announcements</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="sidebar-section">
+                    <h3>My Activities</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'my_applications' %}" class="active">My Applications</a></li>
+                        <li><a href="{% url 'my_notifications' %}">My Notifications</a></li>
+                        <li><a href="{% url 'my_messages' %}">My Inquiries</a></li>
+                        <li><a href="{% url 'recommended_scholarships' %}">Recommended Scholarships</a></li>
+                    </ul>
+                </div>
+            {% endif %}
+        </aside>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>My Scholarship Applications</h1>
+                <p class="header-subtitle">Track your applications and upload required documents</p>
+            </div>
+
+            {% if messages %}
+                <div class="alerts-container">
+                    {% for message in messages %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="actions-section">
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+
+            {% if applications %}
+                <div class="applications-list">
+                    {% for application in applications %}
+                        <div class="application-card">
+                            <div class="card-header">
+                                <div class="card-title-section">
+                                    <h2>{{ application.scholarship.title }}</h2>
+                                    <p>{{ application.scholarship.description }}</p>
+                                </div>
+                                <span class="badge {% if application.status == 'Approved' %}badge-approved{% elif application.status == 'Pending' %}badge-pending{% elif application.status == 'Rejected' %}badge-rejected{% elif application.status == 'Claimed' %}badge-claimed{% endif %}">
+                                    {{ application.status }}
+                                </span>
+                            </div>
+
+                            <div class="card-info">
+                                <div class="info-item">
+                                    <span class="info-label">Applied On</span>
+                                    <span class="info-value">{{ application.applied_at|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Documents Uploaded</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill success"></div>
+                                        <span class="progress-text">{{ application.uploaded_requirements_count }}/{{ application.total_requirements }}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% if not application.is_complete %}
+                                <div class="alert-warning">
+                                    <strong>Missing Documents</strong>
+                                    <ul>
+                                        {% for requirement in application.missing_requirements %}
+                                            <li>{{ requirement.name }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% endif %}
+
+                            <div class="card-actions">
+                                <a href="{% url 'upload_documents' application.id %}" class="btn-action">Upload Documents</a>
+                                <a href="{% url 'application_documents' application.id %}" class="btn-action btn-action-secondary">View Documents</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>You have not applied to any scholarships yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

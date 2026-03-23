@@ -1,0 +1,341 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for {{ scholarship.title }} - CvSU Scholarship Portal</title>
+    <link rel="stylesheet" href="{% static 'core/css/admin_announcements.css' %}">
+    <style>
+        .form-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .scholarship-info {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #1a1a1a;
+            font-weight: 500;
+        }
+
+        .scholarship-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .requirements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .requirement-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .requirement-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-bottom: 0.75rem;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 1rem;
+            background: white;
+            border: 2px dashed #1b5e20;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1b5e20;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .file-input-label:hover {
+            background: #f0f7f0;
+            border-color: #145a1a;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-selected {
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            background: #dcfce7;
+            border-radius: 6px;
+            color: #166534;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .requirement-optional {
+            font-size: 12px;
+            color: #999;
+            margin: 0;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #1b5e20;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 14px;
+            color: #1e40af;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-submit {
+            padding: 0.75rem 2rem;
+            background: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #145a1a;
+        }
+
+        .btn-cancel {
+            padding: 0.75rem 2rem;
+            background: white;
+            color: #1a1a1a;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #999;
+        }
+
+        @media (max-width: 1024px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-cancel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h2>CvSU Scholarship Portal</h2>
+            </div>
+            <div class="navbar-menu">
+                <span class="welcome-text">Welcome, <strong>{{ request.user.username }}</strong></span>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Main Menu</h3>
+                <ul class="menu-list">
+                    <li><a href="{% url 'scholarship_list' %}">Available Scholarships</a></li>
+                    <li><a href="{% url 'announcements_list' %}">Announcements</a></li>
+                </ul>
+            </div>
+
+            {% if request.user.is_staff %}
+                <div class="sidebar-section admin-section">
+                    <h3>Admin Panel</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'admin_applications' %}">Review Applications</a></li>
+                        <li><a href="{% url 'reports_dashboard' %}">Reports Dashboard</a></li>
+                        <li><a href="{% url 'admin_messages' %}">Review Messages</a></li>
+                        <li><a href="{% url 'admin_announcements' %}">Manage Announcements</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="sidebar-section">
+                    <h3>My Activities</h3>
+                    <ul class="menu-list">
+                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'my_applications' %}">My Applications</a></li>
+                        <li><a href="{% url 'my_notifications' %}">My Notifications</a></li>
+                        <li><a href="{% url 'my_messages' %}">My Inquiries</a></li>
+                    </ul>
+                </div>
+            {% endif %}
+        </aside>
+
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Apply for Scholarship</h1>
+                <p class="header-subtitle">Upload required documents to complete your application</p>
+            </div>
+
+            <div class="actions-section">
+                <a href="{% url 'scholarship_list' %}" class="btn btn-secondary">Back to Scholarships</a>
+            </div>
+
+            <div class="scholarship-info">
+                <h2 class="scholarship-title">{{ scholarship.title }}</h2>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Minimum GPA</span>
+                        <span class="info-value">{{ scholarship.min_gpa }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Application Deadline</span>
+                        <span class="info-value">{{ scholarship.deadline|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <h3 class="form-section-title">Upload Required Documents</h3>
+
+                    {% if scholarship.requirements.all %}
+                        <div class="requirements-list">
+                            {% for requirement in scholarship.requirements.all %}
+                                <div class="requirement-item">
+                                    <div class="requirement-name">{{ requirement.name }}</div>
+                                    
+                                    <div class="file-input-wrapper">
+                                        <label for="requirement_{{ requirement.id }}" class="file-input-label">
+                                            Click to upload or drag and drop
+                                        </label>
+                                        <input 
+                                            type="file" 
+                                            id="requirement_{{ requirement.id }}" 
+                                            name="requirement_{{ requirement.id }}"
+                                            onchange="updateFileName(this)"
+                                        >
+                                        <div id="file-name-{{ requirement.id }}"></div>
+                                    </div>
+                                    <p class="requirement-optional">Accepted formats: PDF, JPG, PNG, DOCX (Max 5MB)</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="info-box" style="background: #fef3c7; border-left-color: #eab308; color: #92400e;">
+                            No specific requirements for this scholarship. You can apply directly.
+                        </div>
+                    {% endif %}
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Submit Application</button>
+                        <a href="{% url 'scholarship_detail' scholarship.id %}" class="btn-cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateFileName(input) {
+            const fileId = input.id;
+            const nameDisplay = document.getElementById('file-name-' + fileId);
+            
+            if (input.files && input.files[0]) {
+                const fileName = input.files[0].name;
+                const fileSize = (input.files[0].size / 1024).toFixed(2);
+                nameDisplay.innerHTML = `<div class="file-selected">✓ ${fileName} (${fileSize}KB)</div>`;
+            } else {
+                nameDisplay.innerHTML = '';
+            }
+        }
+    </script>
+</body>
+</html>

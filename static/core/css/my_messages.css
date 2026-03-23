@@ -1,0 +1,249 @@
+/* My Messages Styles */
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.message-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.message-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.card-title-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1b5e20;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+}
+
+.card-title-section p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.badge-container {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.badge-inquiry {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-complaint {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.card-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.info-value {
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.message-body {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+.admin-response-section {
+    background: #f0fdf4;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #22c55e;
+    margin-bottom: 1rem;
+}
+
+.admin-response-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #166534;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.admin-response-text {
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.admin-response-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.no-response {
+    background: #fef3c7;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #eab308;
+    color: #92400e;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn {
+    padding: 0.6rem 1.2rem;
+    background: #1b5e20;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #1b5e20;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #145a1a;
+    border-color: #145a1a;
+}
+
+.btn-secondary {
+    background: white;
+    color: #1b5e20;
+    border: 2px solid #1b5e20;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: #f0fdf4;
+    border-color: #145a1a;
+    color: #145a1a;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.empty-state-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 1rem 0;
+}
+
+.empty-state-hint {
+    font-size: 14px;
+    color: #999;
+    margin: 0 0 1.5rem 0;
+}
+
+.actions-section {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .card-info {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .message-card {
+        padding: 1.5rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .badge-container {
+        width: 100%;
+    }
+
+    .card-info {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .actions-section {
+        flex-direction: column;
+    }
+}
