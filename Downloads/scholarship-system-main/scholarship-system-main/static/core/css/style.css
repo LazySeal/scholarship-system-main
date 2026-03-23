@@ -1,0 +1,353 @@
+/* Global page background and font settings */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1B1B23;
+}
+
+/* Login page layout */
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(circle at 20% 20%, rgba(0, 253, 46, 0.16), transparent 100%),
+    linear-gradient(135deg, #EAFBF3, #F4F7FF);
+}
+
+/* Card wrapper around form + information */
+.login-container {
+  width: min(1040px, 100%);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 60px rgba(16, 30, 50, 0.15);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 540px;
+}
+
+/* Left side informational panel (image + branding + bullets) */
+.login-left {
+  padding: 2.6rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.8rem;
+}
+
+/* Logo + title area */
+.brand {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brand__logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0A9624, #0C5C2D);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+.logo-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.brand__title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.brand__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: rgba(44, 60, 77, 0.7);
+}
+
+/* Login page feature list */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.features li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  font-weight: 500;
+  color: rgba(44, 60, 77, 0.78);
+}
+
+.features li::before {
+  content: "\2713";
+  color: #0A9624;
+  font-weight: 900;
+  margin-top: 0.15rem;
+}
+
+.auth-features p {
+  margin: 0 0 1.4rem;
+  color: rgba(44, 60, 77, 0.68);
+  line-height: 1.6;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  font-weight: 500;
+  color: rgba(44, 60, 77, 0.78);
+}
+
+.feature-list li::before {
+  content: "\2713";
+  color: #0A9624;
+  font-weight: 900;
+  margin-top: 0.15rem;
+}
+
+/* Right side form panel */
+.login-right {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.4rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.4rem;
+}
+
+.login-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login-form {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.login-form .form-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.login-form label {
+  font-weight: 600;
+  color: rgba(27, 27, 35, 0.85);
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 60, 77, 0.18);
+  background: rgba(246, 250, 255, 0.92);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-wrapper input:focus {
+  border-color: rgba(10, 150, 36, 0.65);
+  box-shadow: 0 0 0 4px rgba(10, 150, 36, 0.12);
+}
+
+.error {
+  color: #c41e3a;
+  font-size: 0.85rem;
+}
+
+/* Form Options */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Sign In Button */
+:root {
+    --primary-color: #28a745;
+    --primary-dark: #218838;
+}
+
+.btn-signin {
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-signin:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 255, 94, 0.3);
+}
+
+.btn-signin:active {
+    transform: translateY(0);
+}
+
+.footer-text {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(44, 60, 77, 0.62);
+}
+
+/* Tabs above form (just visual; links can be used for navigation) */
+.tabs {
+  display: flex;
+  border: 2px solid rgba(46, 60, 77, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(245, 247, 250, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(46, 60, 77, 0.1);
+}
+
+.tab {
+  flex: 1;
+  padding: 0.9rem 1.1rem;
+  text-align: center;
+  font-weight: 600;
+  color: rgba(44, 60, 77, 0.7);
+}
+
+.tab.active {
+  background: rgba(10, 150, 36, 0.14);
+  color: #0B6748;
+}
+
+/* Form styling */
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+form h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(27, 27, 35, 0.88);
+}
+
+form p {
+  margin: 0;
+  color: rgba(44, 60, 77, 0.65);
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 60, 77, 0.18);
+  background: rgba(246, 250, 255, 0.92);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: rgba(10, 150, 36, 0.65);
+  box-shadow: 0 0 0 4px rgba(10, 150, 36, 0.12);
+}
+
+form button {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0A9624, #0C5C2D);
+  box-shadow: 0 16px 30px rgba(10, 150, 36, 0.22);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 38px rgba(10, 150, 36, 0.26);
+}
+
+form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Link styling in footer */
+body p a,
+body a {
+  color: #0A9624;
+}
+
+/* Smaller screens: stack columns */
+@media (max-width: 900px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-side {
+    padding: 1.8rem 1.6rem;
+  }
+
+  .tabs {
+    font-size: 0.95rem;
+  }
+}

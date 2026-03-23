@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CvSU Bacoor - Scholarship Management System</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'core/logo/CVSU.png' %}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-left">
+            <div class="logo">
+                <img class="logo-icon" src="{% static 'core/logo/CVSU.png' %}" >
+                <div>
+                    <h1>CvSU Bacoor</h1>
+                    <p>Scholarship Management System</p>
+                </div>
+            </div>
+
+            <h2>Welcome to CvSU Bacoor Campus</h2>
+            <p class="intro-text">Access your scholarship applications, track allowances, and manage your academic financial aid all in one place.</p>
+            
+            <ul class="features">   
+                <li>Monitor allowance schedules and deadlines</li>
+                <li>Upload documents and receive instant validation</li>
+                <li>Get personalized scholarship recommendations</li>
+            </ul>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form-wrapper">
+                <div class="tabs">
+                    <a href="{% url 'login' %}" class="tab active">Login</a>
+                    <a href="{% url 'register' %}" class="tab">Register</a>
+                </div>
+                
+                <form method="POST" class="login-form">
+                    {% csrf_token %}
+                    
+                    {% if form.non_field_errors %}
+                        <div class="error-message">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="form-group"> 
+                        <label>Email Address</label>
+                        <div class="input-wrapper">
+                            <input type="email" name="username" placeholder="student@cvsu.edu.ph" required>
+                        </div>
+                        {% if form.username.errors %}
+                            <span class="error">{{ form.username.errors }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" name="password" placeholder="Enter your password" required>
+                        </div>
+                        {% if form.password.errors %}
+                            <span class="error">{{ form.password.errors }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>              
+                    <button type="submit" class="btn-signin">Sign In</button>
+                </form>
+            </div>
+            <div class="footer-text">
+                Cavite State University - Bacoor Campus
+            </div>
+        </div>
+    </div>
+</body>
+</html>

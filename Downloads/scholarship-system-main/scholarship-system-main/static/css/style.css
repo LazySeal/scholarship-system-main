@@ -1,0 +1,4 @@
+/* Core stylesheet (duplicate of core/css/style.css) */
+/* This file exists so templates referencing {% static 'css/style.css' %} still work. */
+
+@import url("../core/css/style.css");
